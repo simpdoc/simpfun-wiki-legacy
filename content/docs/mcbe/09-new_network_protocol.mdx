@@ -9,21 +9,21 @@ Minecraft 基岩版自 26.50 起，联机传输层从 RakNet 切换到了 Nether
 
 早期版本的 NetherNet 协议同时使用了复数个 UDP 端口为多人游戏提供服务，这对所有玩家与服务商来说都是非常不便的。
 
-现版本的 NetherNet 协议仅使用一个 UDP 端口来为所有玩家提供游戏服务，因此你可以放心的将服务器使用的网络协议切换为 NetherNet。
+现版本的 NetherNet 协议仅使用一个 UDP 端口来为所有玩家提供游戏服务，因此不需要再像早期版本那样规划大量 UDP 端口。
 
 ## 使用新版 NetherNet 网络协议
 
-在 server.properties 中，找到下面这些配置项：
+在 `server.properties` 中，找到下面这些配置项：
 
 ```properties title="server.properties"
 server-port=10002
 #server-ip=
-server-udp-ports=19132
-transport=nethernet
+#server-public-ip=
+#server-udp-ports=
 enable-lan-visibility=true
 ```
 
-然后对这些配置项进行如下修改：
+然后根据下面的说明进行修改：
 
 #### server-port
 
@@ -31,20 +31,18 @@ enable-lan-visibility=true
 
 #### server-ip
 
-取消注释（删掉前面的 `#` ），修改值为 `0.0.0.0` 。
+这是本地 HTTP/TCP 信令绑定地址，不是 UDP 接口选择器。留空即可绑定到所有接口；如需限定本地接口，也可以填写 IPv4 或 IPv6 字面量，但不要包含端口或主机名。不要在这里填写服务器的公网 IP。
 
-#### server-udp-ports
+#### server-public-ip
 
-将其修改为如下格式：
+当服务器位于 NAT、端口转发或防火墙之后时，必须将此项设置为客户端能够访问的公网地址。简幻欢用户应填写 `play.simpfun.cn` 当前解析出来的公网 IP；不要填写域名或端口。
 
-`简幻欢公网IP:实例端口:实例端口`
+**简幻欢公网IP**为 `play.simpfun.cn` 解析出来的 IP 地址，一般情况下为 `103.85.86.51` 或 `103.85.86.151`，如果解析结果有变动，则以当前最新结果为准。
 
-**简幻欢公网IP**为 `play.simpfun.cn` 解析出来的 IP 地址，一般情况下为 `103.85.86.51` 或 `103.85.86.151` ，如果有变动则以当前解析出的最新结果为准。
-
-例如，实例分配到的端口为 `10002`，那么这项配置就应该修改为：
+例如，当 `play.simpfun.cn` 当前解析为 `103.85.86.51` 时，应设置为：
 
 ```properties
-server-udp-ports=103.85.86.51:10002:10002
+server-public-ip=103.85.86.51
 ```
 
 :::tip[提示]
@@ -55,13 +53,20 @@ Linux ：打开终端，输入 `dig play.simpfun.cn`，回车后即可看到解�
 手机：使用网页工具在线查询。
 :::
 
-#### transport
+#### server-udp-ports
 
-将其修改为 `nethernet`。
+配置 UDP 客户端传输端口，未设置时默认与 `server-port` 相同。它支持单个端口或端口范围；如果公网端口与实例本地端口不同，则使用 `公网端口:本地端口` 的映射格式，冒号两侧的范围长度必须相同。
+
+不要再在此项中包含 IP 地址，公网 IP 应填写到 `server-public-ip`。例如：
+
+- 公网端口与本地端口相同：`server-udp-ports=10002`
+- 公网端口 `29489` 映射到本地端口 `19489`：`server-udp-ports=29489:19489`
+
+对于简幻欢实例，如果分配到的端口为 `10002`，通常保持默认或填写 `server-udp-ports=10002` 即可；如控制台显示的端口映射不同，再按实际映射填写。
 
 #### enable-lan-visibility
 
-不要去动这项配置，保持为 `true` 即可。
+不要去动这项配置，保持为 `true` 即可。启用后，服务器会在局域网端口 `7551` 上监听并响应正在寻找服务器的客户端。
 
 ---
 
@@ -69,9 +74,9 @@ Linux ：打开终端，输入 `dig play.simpfun.cn`，回车后即可看到解�
 
 ```properties title="server.properties"
 server-port=10002
-server-ip=0.0.0.0
-server-udp-ports=103.85.86.51:10002:10002
-transport=nethernet
+server-ip=
+server-public-ip=103.85.86.51
+server-udp-ports=10002
 enable-lan-visibility=true
 ```
 

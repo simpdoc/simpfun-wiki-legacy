@@ -67,8 +67,8 @@
       "kind": "document",
       "source": "docs-mcbe/02-server_properties.mdx",
       "destination": "content/docs/mcbe/02-server_properties.mdx",
-      "bytes": 10867,
-      "sha256": "473afee80b4b53a0e2a826dffefdf4f14c2478d15ed0f8b7266b229011618ea0"
+      "bytes": 10405,
+      "sha256": "485e00ed20111f56f3f2878c73c0ebc9d8d3e5cbee6579e96f3e0a59766fd9ae"
     },
     {
       "kind": "document",
@@ -116,8 +116,8 @@
       "kind": "document",
       "source": "docs-mcbe/09-new_network_protocol.mdx",
       "destination": "content/docs/mcbe/09-new_network_protocol.mdx",
-      "bytes": 1420,
-      "sha256": "27ee77039cebd6b0d33191c1c629705f5bc81fc2ee2db25f00daf376ff03ec12"
+      "bytes": 1909,
+      "sha256": "1d520112595a92d36d196e3c0af304bd0ef4796e9e94396a0d78f44fcae65538"
     },
     {
       "kind": "document",
@@ -410,8 +410,8 @@
       "kind": "document",
       "source": "docs-mcje/50-server_install/04-neoforge.mdx",
       "destination": "content/docs/mcje/50-server_install/04-neoforge.mdx",
-      "bytes": 4052,
-      "sha256": "5eb82a16a3676d5b1d4305084557420babe92c1bbed740d030f57909b05dafcd"
+      "bytes": 4025,
+      "sha256": "e01be6574c02e940076d244863895c8e6432fba1d29f711e79a89b97c25ecaec"
     },
     {
       "kind": "document",
